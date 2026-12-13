@@ -45,7 +45,7 @@ use ieee.numeric_std.all;
 package processor_common is
 
     -- Hardware version, BCD encoded
-    constant HW_VERSION : integer := 16#02_00_01_00#;
+    constant HW_VERSION : integer := 16#02_00_01_01#;
 
     
     -- Used data types
@@ -724,17 +724,38 @@ package body processor_common is
     
     -- Function to count ones in input (popcount)
     function count_ones(input : data_type) return data_type is
-    variable count_v : integer range 0 to input'length-1;
+    type stage1_t is array (0 to 15) of unsigned(1 downto 0);
+    type stage2_t is array (0 to 7)  of unsigned(2 downto 0);
+    type stage3_t is array (0 to 3)  of unsigned(3 downto 0);
+    type stage4_t is array (0 to 1)  of unsigned(4 downto 0);
+    variable s1 : stage1_t;
+    variable s2 : stage2_t;
+    variable s3 : stage3_t;
+    variable s4 : stage4_t;
     begin
-        count_v := 0;
-        if input = all_ones_c then
-            return std_logic_vector(to_unsigned(32, 32));
-        end if;
-        for i in input'range loop
-            if input(i) = '1' then count_v := count_v + 1; end if;
+        -- Count bits in groups of two
+        for i in 0 to 15 loop
+            s1(i) := unsigned'("0" & input(2*i)) +
+                     unsigned'("0" & input(2*i+1));
         end loop;
-        return std_logic_vector(to_unsigned(count_v, 32));
-    end function count_ones;
+        -- Groups of four
+        for i in 0 to 7 loop
+            s2(i) := resize(s1(2*i), 3) +
+                     resize(s1(2*i+1), 3);
+        end loop;
+        -- Groups of eight
+        for i in 0 to 3 loop
+            s3(i) := resize(s2(2*i), 4) +
+                     resize(s2(2*i+1), 4);
+        end loop;
+        -- Groups of sixteen
+        for i in 0 to 1 loop
+            s4(i) := resize(s3(2*i), 5) +
+                     resize(s3(2*i+1), 5);
+        end loop;
+        -- Final result
+        return std_logic_vector(resize(resize(s4(0), 6) + resize(s4(1), 6), 32));
+    end function;
 
     -- Count leading zeros
     function count_leading_zeros(input : data_type) return data_type is
@@ -767,6 +788,7 @@ package body processor_common is
         end if;
         return std_logic_vector(to_unsigned(n_v, 32));
     end function count_leading_zeros;
+
     
     -- Count trailing zeros
     function count_trailing_zeros(input : data_type) return data_type is
