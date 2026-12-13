@@ -1186,8 +1186,8 @@ begin
                                     id_ex.rd_en <= '1';
                                     id_ex.imm <= imm_shamt_v;
                                     id_ex.isimm <= '1';
-                                 -- BSETI
-                                 elsif func3_v = "001" and func7_v = "0010100" and HAVE_ZBS then
+                                -- BSETI
+                                elsif func3_v = "001" and func7_v = "0010100" and HAVE_ZBS then
                                     id_ex.alu_op <= alu_bseti;
                                     id_ex.rd_en <= '1';
                                     id_ex.imm <= imm_shamt_v;
