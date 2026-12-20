@@ -22,7 +22,7 @@ All dates are in dd.mm.yyyy format.
 | 08-09-2026 | 2.0.0.6  | [core] DCSR.cause is now written as one-shot | |
 | 12-09-2026 | 2.0.0.7  | [core] fix a bug that prevented to entering debug state on the first HW trigger, code cleanup | |
 | 13-09-2026 | 2.0.0.8  | [mem/address] all memories now return zero when not accessed, addres decoder now fuses returns from memory and I/O | |
-| 18-09-2026 | 2.0.0.9  | [io_bust_switch] fuse all I/O output | |
+| 18-09-2026 | 2.0.0.9  | [io_bus_switch] fuse all I/O output | |
 | 19-09-2026 | 2.0.0.10 | [core] implemented Zbb | |
 | 01-10-2026 | 2.0.0.11 | [core] dcsr.NMIP reflects NMI pending | |
 | 06-10-2026 | 2.0.0.12 | [core] make CSR addr/imm default from instruction | |
