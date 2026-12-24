@@ -33,8 +33,7 @@ Instruction execution times:
 * All other instructions: 1 clock
 
 A trap taken takes 4 clocks, a return from the handler takes 3 clocks. Note that multi-cycle operations cannot be interrupted and will retire before the trap is taken. This is most notable at the start of a division.
-
-When the on-chip debugger is used, the halt state is typically reached in 3 clocks. A resume from halt takes 4 clocks.
+When the on-chip debugger is used, the halt state is typically reached in 3 clocks. A resume from halt takes 4 clocks. When a halt is requested, the currently executing instruction is discarded, but the instructions in MEM and WB are still retired. That means that when halt is reached, the architectural state of the SoC is consistent, hence no `fence` instruction is needed. (Note that that is not possible from the debugger because the on-chip debugger is completely in hardware; there is no program buffer (yes, the program buffer is optional.).)
 
 *Note:* you can't copy the core to the https://github.com/jesseopdenbrouw/thuas-riscv[3-stage SoC] because the memory system is different.
 
