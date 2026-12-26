@@ -34,3 +34,4 @@ All dates are in dd.mm.yyyy format.
 | 14-11-2026 | 2.0.0.18 | [gpio/...] implement selectable open-drain outputs | |
 | 15-11-2026 | **2.0.1** | New version | |
 | 13-12-2026 | 2.0.1.1  | Updated the count_ones function, which yields a higher Fmax if Zbb is selected | |
+| 26-12-2026 | 2.0.1.2  | [core] fixed a serious bug when writing to register x0 (zero) from the MD unit, fixed a corner case bug in the divider | |
